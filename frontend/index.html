@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workflow Interactive Flowchart</title>
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #0f172a;
+        color: #f1f5f9;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script id="workflow-data" type="application/json">
+    {
+      "graph": {
+        "nodes": [
+          { "id": "S1", "label": "Start Process" },
+          { "id": "S2", "label": "Review Requirements" },
+          { "id": "S3", "label": "Approve Document" }
+        ],
+        "edges": [
+          { "from": "S1", "to": "S2", "label": null },
+          { "from": "S2", "to": "S3", "label": "Approved" }
+        ]
+      },
+      "knowledge": {
+        "workflow_name": "Sample Process",
+        "generated_at": "2026-07-01T12:00:00Z",
+        "steps": [
+          {
+            "step_id": "S1",
+            "title": "Start Process",
+            "summary": "This is the start step.",
+            "description": "Initialize the system and document ingestion.",
+            "purpose": "To kickstart the pipeline.",
+            "activities": ["Upload document", "Start workflow"],
+            "possible_outcomes": ["Document uploaded"],
+            "important_notes": ["Verify format"],
+            "related_documents": ["document.pdf"]
+          },
+          {
+            "step_id": "S2",
+            "title": "Review Requirements",
+            "summary": "Check requirements and parse text.",
+            "description": "Analyze document contents for correctness and alignment.",
+            "purpose": "Ensure quality check.",
+            "activities": ["Read requirements", "Perform check"],
+            "possible_outcomes": ["Pass", "Fail"],
+            "important_notes": ["Zero tolerance for spelling errors"],
+            "related_documents": ["checklist.docx"]
+          },
+          {
+            "step_id": "S3",
+            "title": "Approve Document",
+            "summary": "Publish and confirm document approval.",
+            "description": "Signs off the workflow and produces final diagrams.",
+            "purpose": "Final step in the pipeline.",
+            "activities": ["Sign off", "Generate outputs"],
+            "possible_outcomes": ["Approved"],
+            "important_notes": ["Sends notifications"],
+            "related_documents": ["report.pdf"]
+          }
+        ]
+      }
+    }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

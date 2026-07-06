@@ -1,0 +1,233 @@
+{
+  "nodes": [
+    {
+      "id": "S1",
+      "label": "CEO oversees organisation"
+    },
+    {
+      "id": "S2",
+      "label": "C-suite executives report to CEO"
+    },
+    {
+      "id": "S3",
+      "label": "COO manages departments"
+    },
+    {
+      "id": "S4",
+      "label": "Operations Director supervises teams"
+    },
+    {
+      "id": "S5",
+      "label": "Logistics Manager oversees teams"
+    },
+    {
+      "id": "S6",
+      "label": "CFO oversees departments"
+    },
+    {
+      "id": "S7",
+      "label": "Finance department divisions"
+    },
+    {
+      "id": "S8",
+      "label": "Support Manager leads sub-teams"
+    },
+    {
+      "id": "S9",
+      "label": "Departments under COO complete tasks"
+    },
+    {
+      "id": "S10",
+      "label": "CTO leads departments"
+    },
+    {
+      "id": "S11",
+      "label": "Engineering squads"
+    },
+    {
+      "id": "S12",
+      "label": "General Counsel manages teams"
+    },
+    {
+      "id": "S13",
+      "label": "Infrastructure covers teams"
+    },
+    {
+      "id": "S14",
+      "label": "CMO responsible for departments"
+    },
+    {
+      "id": "S15",
+      "label": "Data department includes teams"
+    },
+    {
+      "id": "S16",
+      "label": "Brand manages teams"
+    },
+    {
+      "id": "S17",
+      "label": "Growth oversees teams"
+    },
+    {
+      "id": "S18",
+      "label": "Product Marketing has specialists"
+    }
+  ],
+  "edges": [
+    {
+      "from": "S1",
+      "to": "S2",
+      "label": null
+    },
+    {
+      "from": "S2",
+      "to": "S3",
+      "label": "COO"
+    },
+    {
+      "from": "S2",
+      "to": "S6",
+      "label": "CFO"
+    },
+    {
+      "from": "S2",
+      "to": "S10",
+      "label": "CTO"
+    },
+    {
+      "from": "S2",
+      "to": "S14",
+      "label": "CMO"
+    },
+    {
+      "from": "S3",
+      "to": "S4",
+      "label": "Operations"
+    },
+    {
+      "from": "S3",
+      "to": "S5",
+      "label": "Logistics"
+    },
+    {
+      "from": "S3",
+      "to": "S8",
+      "label": "Customer Support"
+    },
+    {
+      "from": "S4",
+      "to": "S9",
+      "label": "Process Improvement"
+    },
+    {
+      "from": "S4",
+      "to": "S9",
+      "label": "Quality Assurance"
+    },
+    {
+      "from": "S5",
+      "to": "S9",
+      "label": "Warehousing"
+    },
+    {
+      "from": "S5",
+      "to": "S9",
+      "label": "Distribution"
+    },
+    {
+      "from": "S6",
+      "to": "S7",
+      "label": "Finance"
+    },
+    {
+      "from": "S6",
+      "to": "S12",
+      "label": "Legal"
+    },
+    {
+      "from": "S7",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S8",
+      "to": "S9",
+      "label": "Tier 1 Support"
+    },
+    {
+      "from": "S8",
+      "to": "S9",
+      "label": "Tier 2 Escalations"
+    },
+    {
+      "from": "S9",
+      "to": "S2",
+      "label": null
+    },
+    {
+      "from": "S10",
+      "to": "S11",
+      "label": "Engineering"
+    },
+    {
+      "from": "S10",
+      "to": "S13",
+      "label": "Infrastructure"
+    },
+    {
+      "from": "S10",
+      "to": "S15",
+      "label": "Data"
+    },
+    {
+      "from": "S11",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S12",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S13",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S14",
+      "to": "S16",
+      "label": "Brand"
+    },
+    {
+      "from": "S14",
+      "to": "S17",
+      "label": "Growth"
+    },
+    {
+      "from": "S14",
+      "to": "S18",
+      "label": "Product Marketing"
+    },
+    {
+      "from": "S15",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S16",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S17",
+      "to": "S9",
+      "label": null
+    },
+    {
+      "from": "S18",
+      "to": "S9",
+      "label": null
+    }
+  ]
+}

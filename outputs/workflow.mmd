@@ -1,0 +1,52 @@
+flowchart TD
+
+S1[CEO oversees organisation]
+S2[C-suite executives report to CEO]
+S3[COO manages departments]
+S4[Operations Director supervises teams]
+S5[Logistics Manager oversees teams]
+S6[CFO oversees departments]
+S7[Finance department divisions]
+S8[Support Manager leads sub-teams]
+S9[Departments under COO complete tasks]
+S10[CTO leads departments]
+S11[Engineering squads]
+S12[General Counsel manages teams]
+S13[Infrastructure covers teams]
+S14[CMO responsible for departments]
+S15[Data department includes teams]
+S16[Brand manages teams]
+S17[Growth oversees teams]
+S18[Product Marketing has specialists]
+
+S1 --> S2
+S2 -->|COO| S3
+S2 -->|CFO| S6
+S2 -->|CTO| S10
+S2 -->|CMO| S14
+S3 -->|Operations| S4
+S3 -->|Logistics| S5
+S3 -->|Customer Support| S8
+S4 -->|Process Improvement| S9
+S4 -->|Quality Assurance| S9
+S5 -->|Warehousing| S9
+S5 -->|Distribution| S9
+S6 -->|Finance| S7
+S6 -->|Legal| S12
+S7 --> S9
+S8 -->|Tier 1 Support| S9
+S8 -->|Tier 2 Escalations| S9
+S9 --> S2
+S10 -->|Engineering| S11
+S10 -->|Infrastructure| S13
+S10 -->|Data| S15
+S11 --> S9
+S12 --> S9
+S13 --> S9
+S14 -->|Brand| S16
+S14 -->|Growth| S17
+S14 -->|Product Marketing| S18
+S15 --> S9
+S16 --> S9
+S17 --> S9
+S18 --> S9

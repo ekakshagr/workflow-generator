@@ -1,0 +1,277 @@
+{
+  "workflow_name": "TechCorp Global Organisational Structure",
+  "steps": [
+    {
+      "id": 1,
+      "action": "CEO oversees organisation",
+      "actor": "Sarah Mitchell",
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 2,
+      "transitions": null
+    },
+    {
+      "id": 2,
+      "action": "C-suite executives report to CEO",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 3,
+          "condition": "COO"
+        },
+        {
+          "next_step": 6,
+          "condition": "CFO"
+        },
+        {
+          "next_step": 10,
+          "condition": "CTO"
+        },
+        {
+          "next_step": 14,
+          "condition": "CMO"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "action": "COO manages departments",
+      "actor": "James Reeves",
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 4,
+          "condition": "Operations"
+        },
+        {
+          "next_step": 5,
+          "condition": "Logistics"
+        },
+        {
+          "next_step": 8,
+          "condition": "Customer Support"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "action": "Operations Director supervises teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 9,
+          "condition": "Process Improvement"
+        },
+        {
+          "next_step": 9,
+          "condition": "Quality Assurance"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "action": "Logistics Manager oversees teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 9,
+          "condition": "Warehousing"
+        },
+        {
+          "next_step": 9,
+          "condition": "Distribution"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "action": "CFO oversees departments",
+      "actor": "Linda Park",
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 7,
+          "condition": "Finance"
+        },
+        {
+          "next_step": 12,
+          "condition": "Legal"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "action": "Finance department divisions",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 8,
+      "action": "Support Manager leads sub-teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 9,
+          "condition": "Tier 1 Support"
+        },
+        {
+          "next_step": 9,
+          "condition": "Tier 2 Escalations"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "action": "Departments under COO complete tasks",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 2,
+      "transitions": null
+    },
+    {
+      "id": 10,
+      "action": "CTO leads departments",
+      "actor": "Raj Anand",
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 11,
+          "condition": "Engineering"
+        },
+        {
+          "next_step": 13,
+          "condition": "Infrastructure"
+        },
+        {
+          "next_step": 15,
+          "condition": "Data"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "action": "Engineering squads",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 12,
+      "action": "General Counsel manages teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 13,
+      "action": "Infrastructure covers teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 14,
+      "action": "CMO responsible for departments",
+      "actor": "Priya Shah",
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": null,
+      "transitions": [
+        {
+          "next_step": 16,
+          "condition": "Brand"
+        },
+        {
+          "next_step": 17,
+          "condition": "Growth"
+        },
+        {
+          "next_step": 18,
+          "condition": "Product Marketing"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "action": "Data department includes teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 16,
+      "action": "Brand manages teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 17,
+      "action": "Growth oversees teams",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    },
+    {
+      "id": 18,
+      "action": "Product Marketing has specialists",
+      "actor": null,
+      "input": null,
+      "output": null,
+      "condition": null,
+      "next_step": 9,
+      "transitions": null
+    }
+  ]
+}

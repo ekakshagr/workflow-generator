@@ -1,0 +1,68 @@
+flowchart TD
+
+S1[Notify HR, IT, and Facilities]
+S2[Generate employment contract]
+S3[Send contract to new hire for signature]
+S4[Wait for contract signature]
+S5[Enroll in benefits]
+S6[Follow up and resend contract]
+S7[Initiate background check]
+S8[Open provisioning ticket]
+S9[Escalate to HR manager]
+S10[HR track complete]
+S11[Review background check issues]
+S12[Create Active Directory account]
+S13[Set up email and calendar]
+S14[Withdraw job offer]
+S15[Assign workspace]
+S16[Assign software licenses]
+S17[Order laptop and peripherals]
+S18[Generate building access badge]
+S19[Ship equipment to employee]
+S20[Review readiness checklist]
+S21[Schedule day-one orientation]
+S22[Escalate to director]
+S23[Day-one orientation]
+S24[Confirm device and account access]
+S25[Introduce new employee to team]
+S26[Schedule 30-day check-in]
+S27[Log 30-day check-in]
+
+S1 --> S2
+S1 --> S8
+S1 --> S15
+S2 --> S3
+S3 --> S4
+S4 -->|Contract signed| S5
+S4 -->|No response| S6
+S5 --> S7
+S6 -->|First follow-up| S3
+S6 -->|Second follow-up| S4
+S6 -->|Third follow-up| S9
+S7 -->|Background check clear| S10
+S7 -->|Background check issues| S11
+S8 --> S12
+S9 -->|Manual outreach successful| S5
+S9 -->|Manual outreach unsuccessful| S14
+S10 --> S20
+S11 -->|Override approved| S10
+S11 -->|Offer rescinded| S14
+S12 --> S13
+S12 --> S16
+S13 --> S17
+S15 --> S18
+S16 --> S17
+S17 -->|Remote employee| S19
+S17 -->|On-site employee| S20
+S18 --> S20
+S19 --> S20
+S20 -->|Checklist approved| S21
+S20 -->|Checklist requires revision| S20
+S20 -->|Checklist revision limit reached| S22
+S21 --> S23
+S22 -->|Override approved| S21
+S22 -->|Onboarding cancelled| S14
+S23 --> S24
+S24 --> S25
+S25 --> S26
+S26 --> S27
