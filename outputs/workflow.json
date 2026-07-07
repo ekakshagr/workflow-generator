@@ -56,7 +56,7 @@
           "condition": "Logistics"
         },
         {
-          "next_step": 8,
+          "next_step": 9,
           "condition": "Customer Support"
         }
       ]
@@ -71,11 +71,11 @@
       "next_step": null,
       "transitions": [
         {
-          "next_step": 9,
+          "next_step": 8,
           "condition": "Process Improvement"
         },
         {
-          "next_step": 9,
+          "next_step": 8,
           "condition": "Quality Assurance"
         }
       ]
@@ -90,11 +90,11 @@
       "next_step": null,
       "transitions": [
         {
-          "next_step": 9,
+          "next_step": 8,
           "condition": "Warehousing"
         },
         {
-          "next_step": 9,
+          "next_step": 8,
           "condition": "Distribution"
         }
       ]
@@ -113,7 +113,7 @@
           "condition": "Finance"
         },
         {
-          "next_step": 12,
+          "next_step": 9,
           "condition": "Legal"
         }
       ]
@@ -130,31 +130,22 @@
     },
     {
       "id": 8,
-      "action": "Support Manager leads sub-teams",
+      "action": "End of COO departments",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
       "next_step": null,
-      "transitions": [
-        {
-          "next_step": 9,
-          "condition": "Tier 1 Support"
-        },
-        {
-          "next_step": 9,
-          "condition": "Tier 2 Escalations"
-        }
-      ]
+      "transitions": null
     },
     {
       "id": 9,
-      "action": "Departments under COO complete tasks",
+      "action": "End of CFO and COO departments",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 2,
+      "next_step": 10,
       "transitions": null
     },
     {
@@ -175,7 +166,7 @@
           "condition": "Infrastructure"
         },
         {
-          "next_step": 15,
+          "next_step": 13,
           "condition": "Data"
         }
       ]
@@ -187,27 +178,27 @@
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 13,
       "transitions": null
     },
     {
       "id": 12,
-      "action": "General Counsel manages teams",
+      "action": "Infrastructure and Data",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 13,
       "transitions": null
     },
     {
       "id": 13,
-      "action": "Infrastructure covers teams",
+      "action": "End of CTO departments",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 14,
       "transitions": null
     },
     {
@@ -220,57 +211,57 @@
       "next_step": null,
       "transitions": [
         {
-          "next_step": 16,
+          "next_step": 15,
           "condition": "Brand"
         },
         {
-          "next_step": 17,
+          "next_step": 16,
           "condition": "Growth"
         },
         {
-          "next_step": 18,
+          "next_step": 17,
           "condition": "Product Marketing"
         }
       ]
     },
     {
       "id": 15,
-      "action": "Data department includes teams",
+      "action": "Brand teams",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 18,
       "transitions": null
     },
     {
       "id": 16,
-      "action": "Brand manages teams",
+      "action": "Growth teams",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 18,
       "transitions": null
     },
     {
       "id": 17,
-      "action": "Growth oversees teams",
+      "action": "Product Marketing teams",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": 18,
       "transitions": null
     },
     {
       "id": 18,
-      "action": "Product Marketing has specialists",
+      "action": "End of organisational structure",
       "actor": null,
       "input": null,
       "output": null,
       "condition": null,
-      "next_step": 9,
+      "next_step": null,
       "transitions": null
     }
   ]

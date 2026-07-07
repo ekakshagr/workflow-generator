@@ -303,7 +303,11 @@ def generate_pdf(graph: Graph, knowledge: WorkflowKnowledge, positions: Dict[str
         story.append(Paragraph(knowledge.workflow_name, title_style))
         story.append(HRFlowable(width=481.87, thickness=2, color=colors.HexColor('#3b82f6')))
         story.append(Spacer(1, 15))
-        gen_time = datetime.datetime.fromisoformat(knowledge.generated_at.replace("Z", "+00:00")).strftime("%Y-%m-%d %H:%M:%S UTC")
+        # Convert date to IST timezone
+        dt = datetime.datetime.fromisoformat(knowledge.generated_at.replace("Z", "+00:00"))
+        ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+        ist_time = dt.astimezone(ist_tz)
+        gen_time = ist_time.strftime("%Y-%m-%d %H:%M:%S IST")
         story.append(Paragraph(f"Generated At: {gen_time}", meta_style))
         story.append(Paragraph("System: Document-to-Workflow Pipeline", meta_style))
         story.append(PageBreak())

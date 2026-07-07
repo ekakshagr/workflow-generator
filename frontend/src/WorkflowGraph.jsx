@@ -19,28 +19,40 @@ function WorkflowNode({ data }) {
   const hasActor = !!data.actor;
   const isMatched = data.isMatched;
   const isDimmed = data.isDimmed;
+  const isSelected = data.isSelected;
 
-  let bg = '#1e293b';
-  let border = '#475569';
+  let bg = 'linear-gradient(135deg, #0b1329, #1e293b)';
+  let border = '#334155';
   let textColor = '#f8fafc';
-  let badgeBg = '#334155';
+  let badgeBg = 'linear-gradient(135deg, #1e293b, #2d3748)';
+  let badgeBorder = '#475569';
+  let shadow = '0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4)';
 
   if (isStart) {
-    bg = '#064e3b';
-    border = '#059669';
-    badgeBg = '#047857';
+    bg = 'linear-gradient(135deg, #022c22, #065f46)';
+    border = '#10b981';
+    badgeBg = 'linear-gradient(135deg, #065f46, #047857)';
+    badgeBorder = '#10b981';
   } else if (isEnd) {
-    bg = '#7f1d1d';
-    border = '#dc2626';
-    badgeBg = '#b91c1c';
+    bg = 'linear-gradient(135deg, #450a0a, #991b1b)';
+    border = '#ef4444';
+    badgeBg = 'linear-gradient(135deg, #991b1b, #b91c1c)';
+    badgeBorder = '#ef4444';
   } else if (hasActor) {
-    bg = '#1e1b4b';
-    border = '#4f46e5';
-    badgeBg = '#4338ca';
+    bg = 'linear-gradient(135deg, #1e1b4b, #3730a3)';
+    border = '#6366f1';
+    badgeBg = 'linear-gradient(135deg, #3730a3, #4338ca)';
+    badgeBorder = '#6366f1';
   }
 
   if (isMatched) {
     border = '#3b82f6';
+    shadow = '0 0 16px rgba(59, 130, 246, 0.7)';
+  }
+
+  if (isSelected) {
+    border = '#f59e0b';
+    shadow = '0 0 20px rgba(245, 158, 11, 0.9)';
   }
 
   const opacity = isDimmed ? 0.35 : 1.0;
@@ -49,13 +61,13 @@ function WorkflowNode({ data }) {
     <div
       title={data.summary || ""}
       style={{
-        padding: '12px 14px',
-        borderRadius: '8px',
-        backgroundColor: bg,
+        padding: '16px 14px 12px 14px',
+        borderRadius: '12px',
+        background: bg,
         border: `2px solid ${border}`,
         color: textColor,
-        width: '180px',
-        minHeight: '80px',
+        width: '190px',
+        minHeight: '86px',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -63,51 +75,69 @@ function WorkflowNode({ data }) {
         alignItems: 'center',
         position: 'relative',
         opacity: opacity,
-        boxShadow: isMatched ? '0 0 14px #3b82f6' : '0 4px 6px -1px rgba(0, 0, 0, 0.4)',
-        transition: 'opacity 0.2s, border-color 0.2s, box-shadow 0.2s',
+        boxShadow: shadow,
+        transition: 'opacity 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s',
+        cursor: 'pointer',
+        transform: isSelected ? 'scale(1.02)' : 'scale(1)',
       }}
     >
-      <Handle type="target" position={Position.Top} style={{ background: '#64748b', width: '8px', height: '8px' }} />
+      <Handle
+        type="target"
+        position={Position.Top}
+        style={{ background: border, width: '8px', height: '8px', border: '1px solid #0b0f19' }}
+      />
 
       <div style={{
         position: 'absolute',
         top: '-10px',
-        left: '10px',
-        backgroundColor: badgeBg,
+        left: '12px',
+        background: badgeBg,
         color: '#ffffff',
-        fontSize: '10px',
-        fontWeight: 'bold',
-        padding: '1px 5px',
+        fontSize: '9px',
+        fontWeight: '800',
+        padding: '1px 6px',
         borderRadius: '4px',
-        border: `1px solid ${border}`,
+        border: `1px solid ${badgeBorder}`,
+        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+        fontFamily: "'Outfit', sans-serif"
       }}>
         {data.id}
       </div>
 
       <div style={{
-        fontWeight: 'bold',
+        fontWeight: '700',
         fontSize: '12px',
         textAlign: 'center',
-        marginTop: '4px',
+        marginTop: '2px',
         lineHeight: '1.4',
         wordBreak: 'break-word',
+        fontFamily: "'Plus Jakarta Sans', sans-serif"
       }}>
         {data.label}
       </div>
 
       {data.actor && (
         <div style={{
-          fontSize: '9.5px',
+          fontSize: '9px',
+          fontWeight: '600',
           color: '#94a3b8',
+          backgroundColor: 'rgba(15, 23, 42, 0.4)',
+          padding: '2px 8px',
+          borderRadius: '4px',
           textAlign: 'center',
-          marginTop: '4px',
+          marginTop: '6px',
           fontStyle: 'italic',
+          border: '1px solid rgba(255,255,255,0.05)',
         }}>
-          {data.actor}
+          👤 {data.actor}
         </div>
       )}
 
-      <Handle type="source" position={Position.Bottom} style={{ background: '#64748b', width: '8px', height: '8px' }} />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        style={{ background: border, width: '8px', height: '8px', border: '1px solid #0b0f19' }}
+      />
     </div>
   );
 }
@@ -150,7 +180,7 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
         const descMatch = stepKnowledge.description?.toLowerCase().includes(query);
         const purposeMatch = stepKnowledge.purpose?.toLowerCase().includes(query);
         const activitiesMatch = stepKnowledge.activities?.some(a => a.toLowerCase().includes(query));
-        const notesMatch = stepKnowledge.important_notes?.some(n => n.toLowerCase().includes(query));
+        const notesMatch = stepKnowledge.important_notes?.some(nt => nt.toLowerCase().includes(query));
         
         isMatched = titleMatch || summaryMatch || descMatch || purposeMatch || activitiesMatch || notesMatch;
       }
@@ -164,8 +194,6 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
       const summary = stepKnowledge?.summary || "";
 
       // Position from Python layout coordinates if present
-      // Fallback to layout coords if layout.py has populated them
-      // graph.json will contain node position info if passed in by html_generator
       const x = n.position?.x ?? 0;
       const y = n.position?.y ?? 0;
 
@@ -182,10 +210,11 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
           isEnd,
           isMatched,
           isDimmed: isSearchActive && !isMatched,
+          isSelected: selectedNode?.id === n.id,
         },
       };
     });
-  }, [graph, knowledge, searchQuery, degrees]);
+  }, [graph, knowledge, searchQuery, degrees, selectedNode]);
 
   // Construct React Flow edges
   const initialEdges = useMemo(() => {
@@ -197,6 +226,8 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
       const toMatched = initialNodes.find(n => n.id === e.to)?.data.isMatched;
       const isEdgeDimmed = isSearchActive && !(fromMatched && toMatched);
 
+      const isActiveEdge = !isSearchActive || (fromMatched && toMatched);
+
       return {
         id: `e-${e.from}-${e.to}-${idx}`,
         source: e.from,
@@ -204,20 +235,21 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
         label: e.label || undefined,
         type: 'default',
         style: {
-          stroke: isEdgeDimmed ? '#334155' : '#64748b',
-          strokeWidth: 2,
-          opacity: isEdgeDimmed ? 0.3 : 1.0,
+          stroke: isEdgeDimmed ? '#1e293b' : (isActiveEdge ? '#3b82f6' : '#64748b'),
+          strokeWidth: isActiveEdge ? 2.5 : 1.5,
+          opacity: isEdgeDimmed ? 0.25 : 1.0,
         },
         labelStyle: {
-          fill: '#cbd5e1',
+          fill: isActiveEdge ? '#60a5fa' : '#94a3b8',
           fontSize: 10,
-          fontWeight: 600,
+          fontWeight: 700,
+          fontFamily: "'Plus Jakarta Sans', sans-serif"
         },
-        labelBgPadding: [4, 2],
-        labelBgBorderRadius: 4,
+        labelBgPadding: [6, 4],
+        labelBgBorderRadius: 6,
         labelBgStyle: {
-          fill: '#1e293b',
-          fillOpacity: 0.85,
+          fill: '#0b0f19',
+          fillOpacity: 0.95,
         },
       };
     });
@@ -247,29 +279,39 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
         nodeTypes={nodeTypes}
         onNodeClick={(_, node) => onNodeClick(node)}
         fitView
-        minZoom={0.1}
+        minZoom={0.05}
         maxZoom={1.5}
       >
         <MiniMap
           nodeColor={(node) => {
-            if (node.data?.isStart) return '#059669';
-            if (node.data?.isEnd) return '#dc2626';
-            if (node.data?.actor) return '#4f46e5';
+            if (node.data?.isStart) return '#10b981';
+            if (node.data?.isEnd) return '#ef4444';
+            if (node.data?.actor) return '#6366f1';
             return '#475569';
           }}
-          maskColor="rgba(15, 23, 42, 0.6)"
-          style={{ backgroundColor: '#1e293b', border: '1px solid #334155', borderRadius: '8px' }}
+          maskColor="rgba(11, 15, 25, 0.75)"
+          style={{
+            backgroundColor: '#0f172a',
+            border: '1px solid #1e293b',
+            borderRadius: '12px',
+            boxShadow: '0 8px 16px rgba(0,0,0,0.3)',
+          }}
         />
         <Controls
           style={{
-            backgroundColor: '#1e293b',
-            border: '1px solid #334155',
-            borderRadius: '4px',
+            backgroundColor: '#0f172a',
+            border: '1px solid #1e293b',
+            borderRadius: '8px',
             color: '#f8fafc',
             fill: '#f8fafc',
+            boxShadow: '0 8px 16px rgba(0,0,0,0.3)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            padding: '4px',
           }}
         />
-        <Background color="#334155" gap={16} size={1} />
+        <Background color="#1e293b" gap={18} size={1} />
       </ReactFlow>
 
       {/* Reset view control button */}
@@ -280,18 +322,28 @@ function GraphInner({ graph, knowledge, searchQuery, onNodeClick, selectedNode }
           top: '20px',
           left: '20px',
           zIndex: 10,
-          backgroundColor: '#1e293b',
+          backgroundColor: '#0f172a',
           color: '#f8fafc',
-          border: '1px solid #334155',
-          padding: '8px 12px',
-          borderRadius: '6px',
+          border: '1px solid #1e293b',
+          padding: '10px 16px',
+          borderRadius: '20px',
           cursor: 'pointer',
           fontSize: '12px',
-          fontWeight: 600,
-          boxShadow: '0 4px 6px -1px rgba(0,0,0,0.3)',
+          fontWeight: 700,
+          boxShadow: '0 8px 16px rgba(0,0,0,0.3)',
           display: 'flex',
           alignItems: 'center',
-          gap: '6px',
+          gap: '8px',
+          transition: 'all 0.2s',
+          fontFamily: "'Outfit', sans-serif",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = '#1e293b';
+          e.currentTarget.style.transform = 'translateY(-1px)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = '#0f172a';
+          e.currentTarget.style.transform = 'translateY(0)';
         }}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">

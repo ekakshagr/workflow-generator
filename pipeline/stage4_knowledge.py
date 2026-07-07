@@ -68,9 +68,8 @@ def generate_and_validate_knowledge(prompt_template: str, workflow_json_str: str
         logger.error(f"JSON parsing failed during knowledge extraction: {je}. Raw response: {raw_response}")
         raise InvalidJSONError(f"LLM output is not valid JSON: {je}")
 
-    # Inject generated_at if not present or normalize it
-    if "generated_at" not in parsed_json or not parsed_json["generated_at"]:
-        parsed_json["generated_at"] = datetime.datetime.utcnow().isoformat() + "Z"
+    # Unconditionally overwrite generated_at with the current UTC execution time
+    parsed_json["generated_at"] = datetime.datetime.utcnow().isoformat() + "Z"
 
     try:
         knowledge_model = WorkflowKnowledge.model_validate(parsed_json)

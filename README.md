@@ -51,14 +51,50 @@ Stage 7: Presentation Layer Generation ───────────► Gene
 ### Prerequisites
 - Python 3.10+ (Tested on Python 3.13.5)
 - pip package manager
-- Node.js & npm (optional, for custom frontend edits/compilation)
+- Node.js & npm (Required for building/compiling the frontend React Flow layout)
 
-### Installation Steps
-1. Clone or download the repository into your workspace.
-2. Install the package dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
+
+### Step-by-Step Installation
+
+#### 1. Download/Clone the Repository
+Clone the repository using git:
+```bash
+git clone https://github.com/ekakshagr/workflow-generator.git
+cd workflow-generator
+```
+*Alternatively, download the source code as a ZIP archive from the repository page, extract it locally, and open a terminal inside the extracted directory.*
+
+#### 2. Set Up a Python Virtual Environment
+We highly recommend using a virtual environment to manage project dependencies:
+* **On Windows (PowerShell/CMD):**
+  ```powershell
+  python -m venv venv
+  .\venv\Scripts\activate
+  ```
+* **On macOS/Linux:**
+  ```bash
+  python3 -m venv venv
+  source venv/bin/activate
+  ```
+
+#### 3. Install Python Dependencies
+Install the required packages listed in `requirements.txt`:
+```bash
+pip install -r requirements.txt
+```
+
+#### 4. Set Up Frontend Assets
+Install Node modules and compile the React Single Page Application (SPA):
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+```
+*Note: The FastAPI backend serves the compiled Single Page App statically from `frontend/dist/index.html` at the root url (`/`). The compilation step is necessary for the dashboard to render.*
+
+---
 
 ### Obtaining a Groq API Key
 1. Go to the [Groq Console](https://console.groq.com/).
@@ -66,8 +102,10 @@ Stage 7: Presentation Layer Generation ───────────► Gene
 3. Navigate to **API Keys** in the sidebar.
 4. Click **Create API Key**, name your key, copy the key value, and save it securely.
 
+---
+
 ### Environment Configuration
-Create a `.env` file in the project root directory (using `.env.example` as a template):
+Create a `.env` file in the project root directory (you can copy the provided `.env.example` file):
 ```ini
 # Groq API Configuration
 GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -79,60 +117,70 @@ RETRY_COUNT=3
 OUTPUT_DIR=outputs
 LOG_LEVEL=INFO
 ```
-*Note: Configured models on Groq include `llama-3.3-70b-versatile` (highly recommended for zero-overhead JSON extraction), `qwen/qwen3-32b` (reasoning model, whose `<think>...</think>` tags are automatically cleaned and parsed by the pipeline), and `llama-3.1-8b-instant`.*
+*Note: Configured models on Groq include `llama-3.3-70b-versatile` (highly recommended for speed), and `llama-3.1-8b-instant`.*
 
 ---
 
-## Running Locally
+## Running the Application
 
-### 1. API Server
-Start the production-ready FastAPI application locally using `uvicorn`:
+### 1. Run the FastAPI Web Application & UI
+Start the backend web server:
 ```bash
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
-Access the interactive OpenAPI Swagger docs at: `http://127.0.0.1:8000/docs`
+Once started:
+* **Interactive UI**: Open your browser and navigate to **[http://127.0.0.1:8000](http://127.0.0.1:8000)** to access the Document-to-Workflow ingestion dashboard.
+* **API Documentation**: Navigate to **[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)** to view the interactive OpenAPI Swagger documentation.
 
-### 2. Standalone Stage CLI Execution
+### 2. Standalone End-to-End CLI Pipeline
+You can also run the full conversion pipeline directly from the command line:
+```bash
+python run_pipeline.py <input_file_path>
+```
+*Example:*
+```bash
+python run_pipeline.py sample.pdf
+```
+This runs all 7 stages and outputs the generated files (`workflow.html`, `workflow.pdf`, `workflow.pptx`, `graph.json`, `workflow_knowledge.json`) directly into the `outputs/` directory.
+
+### 3. Standalone Stage-by-Stage CLI Execution
 Each stage can also be run independently from the command line:
-
-- **Stage 1 (Extraction):**
+* **Stage 1 (Extraction):**
   ```bash
   python pipeline/stage1_extraction.py <input_file_path>
   ```
-- **Stage 2 (Normalization):**
+* **Stage 2 (Normalization):**
   ```bash
   python pipeline/stage2_markdown.py outputs/raw_text.txt
   ```
-- **Stage 3 (Workflow Extraction):**
+* **Stage 3 (Workflow Extraction):**
   ```bash
   python pipeline/stage3_workflow.py outputs/document.md
   ```
-- **Stage 4 (Knowledge Generation):**
+* **Stage 4 (Knowledge Generation):**
   ```bash
   python pipeline/stage4_knowledge.py outputs/workflow.json outputs/document.md
   ```
-- **Stage 5 (Graph Generation):**
+* **Stage 5 (Graph Generation):**
   ```bash
   python pipeline/stage5_graph.py outputs/workflow.json
   ```
-- **Stage 6 (Mermaid Rendering):**
+* **Stage 6 (Mermaid Rendering):**
   ```bash
   python pipeline/stage6_mermaid.py outputs/graph.json
   ```
-- **Stage 7 (Presentation Generation):**
+* **Stage 7 (Presentation Generation):**
   ```bash
   python pipeline/stage7_presentation.py outputs/graph.json outputs/workflow_knowledge.json
   ```
 
-### 3. Frontend Dashboard Development
-The interactive diagram web interface is built using React, Vite, and `@xyflow/react`.
-To run or edit the frontend application:
+### 4. Running Frontend in Development Mode
+If you are developing or styling the React web interface:
 ```bash
 cd frontend
-npm install
-npm run dev   # Runs local React development server
-npm run build # Compiles code into a single-file template in frontend/dist/index.html
+npm run dev
 ```
+This launches a Vite development server at **[http://localhost:5173](http://localhost:5173)**. The frontend is pre-configured to proxy API requests to the backend running at port 8000.
 
 ---
 
@@ -165,80 +213,5 @@ pytest --cov=pipeline --cov=main tests/
 
 ---
 
-## Sample Inputs and Outputs
 
-Below is a walkthrough of the output files generated by key pipeline stages.
-
-### 1. Stage 3 Output (`workflow.json`)
-```json
-{
-  "workflow_name": "User Onboarding Process",
-  "steps": [
-    {
-      "id": 1,
-      "action": "Setup Account",
-      "actor": "User",
-      "input": "Email address",
-      "output": "Account created",
-      "condition": null,
-      "next_step": 2
-    }
-  ]
-}
-```
-
-### 2. Stage 4 Output (`workflow_knowledge.json`)
-```json
-{
-  "workflow_name": "User Onboarding Process",
-  "generated_at": "2026-07-01T15:26:42Z",
-  "steps": [
-    {
-      "step_id": "S1",
-      "title": "Setup Account",
-      "summary": "User signs up using an email address.",
-      "description": "The onboarding process begins with account setup where the user provides an email address to register.",
-      "purpose": "Establish a user identity record in the database.",
-      "activities": [
-        "Fill out registration form",
-        "Submit email credentials"
-      ],
-      "possible_outcomes": [
-        "Account created, transition to verify identity"
-      ],
-      "important_notes": [
-        "Ensure validation of email format prior to submission"
-      ],
-      "related_documents": [
-        "User database schema"
-      ]
-    }
-  ]
-}
-```
-
-### 3. Stage 5 Output (`graph.json`)
-```json
-{
-  "nodes": [
-    {
-      "id": "S1",
-      "label": "Setup Account"
-    }
-  ],
-  "edges": []
-}
-```
-
-### 4. Stage 6 Output (`workflow.mmd`)
-```text
-flowchart TD
-
-S1[Setup Account]
-```
-
-### 5. Stage 7 Outputs
-- **`outputs/workflow.html`**: Interactive, searchable React Flow map.
-- **`outputs/workflow.pdf`**: Multi-page detailed PDF document containing layout graphics and tabular reports.
-- **`outputs/workflow.pptx`**: PowerPoint slides containing structured visual blocks.
 

@@ -44,7 +44,11 @@ def generate_pptx(graph: Graph, knowledge: WorkflowKnowledge, positions: Dict[st
         slide1.shapes.title.text = knowledge.workflow_name
         
         # Subtitle and meta
-        gen_time = datetime.datetime.fromisoformat(knowledge.generated_at.replace("Z", "+00:00")).strftime("%Y-%m-%d %H:%M:%S UTC")
+        # Convert date to IST timezone
+        dt = datetime.datetime.fromisoformat(knowledge.generated_at.replace("Z", "+00:00"))
+        ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+        ist_time = dt.astimezone(ist_tz)
+        gen_time = ist_time.strftime("%Y-%m-%d %H:%M:%S IST")
         subtitle_placeholder = slide1.placeholders[1]
         subtitle_placeholder.text = f"Workflow Diagram Presentation\nGenerated At: {gen_time}\nSystem: Document-to-Workflow Pipeline"
 

@@ -30,11 +30,11 @@
     },
     {
       "id": "S8",
-      "label": "Support Manager leads sub-teams"
+      "label": "End of COO departments"
     },
     {
       "id": "S9",
-      "label": "Departments under COO complete tasks"
+      "label": "End of CFO and COO departments"
     },
     {
       "id": "S10",
@@ -46,11 +46,11 @@
     },
     {
       "id": "S12",
-      "label": "General Counsel manages teams"
+      "label": "Infrastructure and Data"
     },
     {
       "id": "S13",
-      "label": "Infrastructure covers teams"
+      "label": "End of CTO departments"
     },
     {
       "id": "S14",
@@ -58,19 +58,19 @@
     },
     {
       "id": "S15",
-      "label": "Data department includes teams"
+      "label": "Brand teams"
     },
     {
       "id": "S16",
-      "label": "Brand manages teams"
+      "label": "Growth teams"
     },
     {
       "id": "S17",
-      "label": "Growth oversees teams"
+      "label": "Product Marketing teams"
     },
     {
       "id": "S18",
-      "label": "Product Marketing has specialists"
+      "label": "End of organisational structure"
     }
   ],
   "edges": [
@@ -111,27 +111,27 @@
     },
     {
       "from": "S3",
-      "to": "S8",
+      "to": "S9",
       "label": "Customer Support"
     },
     {
       "from": "S4",
-      "to": "S9",
+      "to": "S8",
       "label": "Process Improvement"
     },
     {
       "from": "S4",
-      "to": "S9",
+      "to": "S8",
       "label": "Quality Assurance"
     },
     {
       "from": "S5",
-      "to": "S9",
+      "to": "S8",
       "label": "Warehousing"
     },
     {
       "from": "S5",
-      "to": "S9",
+      "to": "S8",
       "label": "Distribution"
     },
     {
@@ -141,7 +141,7 @@
     },
     {
       "from": "S6",
-      "to": "S12",
+      "to": "S9",
       "label": "Legal"
     },
     {
@@ -150,18 +150,8 @@
       "label": null
     },
     {
-      "from": "S8",
-      "to": "S9",
-      "label": "Tier 1 Support"
-    },
-    {
-      "from": "S8",
-      "to": "S9",
-      "label": "Tier 2 Escalations"
-    },
-    {
       "from": "S9",
-      "to": "S2",
+      "to": "S10",
       "label": null
     },
     {
@@ -176,57 +166,52 @@
     },
     {
       "from": "S10",
-      "to": "S15",
+      "to": "S13",
       "label": "Data"
     },
     {
       "from": "S11",
-      "to": "S9",
+      "to": "S13",
       "label": null
     },
     {
       "from": "S12",
-      "to": "S9",
+      "to": "S13",
       "label": null
     },
     {
       "from": "S13",
-      "to": "S9",
+      "to": "S14",
       "label": null
     },
     {
       "from": "S14",
-      "to": "S16",
+      "to": "S15",
       "label": "Brand"
     },
     {
       "from": "S14",
-      "to": "S17",
+      "to": "S16",
       "label": "Growth"
     },
     {
       "from": "S14",
-      "to": "S18",
+      "to": "S17",
       "label": "Product Marketing"
     },
     {
       "from": "S15",
-      "to": "S9",
+      "to": "S18",
       "label": null
     },
     {
       "from": "S16",
-      "to": "S9",
+      "to": "S18",
       "label": null
     },
     {
       "from": "S17",
-      "to": "S9",
-      "label": null
-    },
-    {
-      "from": "S18",
-      "to": "S9",
+      "to": "S18",
       "label": null
     }
   ]

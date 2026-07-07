@@ -1,24 +1,20 @@
 {
   "workflow_name": "TechCorp Global Organisational Structure",
-  "generated_at": "2024-01-01T00:00:00Z",
+  "generated_at": "2026-07-07T09:16:51.018255Z",
   "steps": [
     {
       "step_id": "S1",
       "title": "CEO Oversees Organisation",
       "actor": "Sarah Mitchell",
       "summary": "The CEO oversees the entire organisation, leading the company.",
-      "description": "The Chief Executive Officer (CEO), Sarah Mitchell, is responsible for overseeing the entire organisation, providing strategic direction and leadership to the company.",
-      "purpose": "To provide overall leadership and direction to the organisation.",
+      "description": "The company is led by the Chief Executive Officer (CEO), Sarah Mitchell, who oversees the entire organisation.",
+      "purpose": "To provide overall leadership and direction to the company.",
       "activities": [
-        "Providing strategic direction",
-        "Leading the organisation"
+        "Leading the company"
       ],
-      "possible_outcomes": [
-        "Effective leadership",
-        "Strategic direction"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The CEO is the highest authority in the organisation."
+        "The CEO is responsible for the overall direction of the company."
       ],
       "related_documents": []
     },
@@ -27,18 +23,14 @@
       "title": "C-suite Executives Report to CEO",
       "actor": null,
       "summary": "C-suite executives report directly to the CEO.",
-      "description": "The four C-suite executives - COO, CFO, CTO, and CMO - report directly to the CEO, ensuring that each department is aligned with the company's overall strategy.",
-      "purpose": "To ensure alignment with the company's overall strategy.",
+      "description": "Reporting directly to the CEO are four C-suite executives: the Chief Operating Officer (COO), the Chief Financial Officer (CFO), the Chief Technology Officer (CTO), and the Chief Marketing Officer (CMO).",
+      "purpose": "To ensure that the CEO is informed and able to make decisions.",
       "activities": [
-        "Reporting to the CEO",
-        "Aligning with company strategy"
+        "Reporting to the CEO"
       ],
-      "possible_outcomes": [
-        "Alignment with company strategy",
-        "Effective communication"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The C-suite executives play a crucial role in the organisation."
+        "The C-suite executives are responsible for their respective departments."
       ],
       "related_documents": []
     },
@@ -47,19 +39,14 @@
       "title": "COO Manages Departments",
       "actor": "James Reeves",
       "summary": "The COO manages three departments: Operations, Logistics, and Customer Support.",
-      "description": "The Chief Operating Officer (COO), James Reeves, is responsible for managing three departments: Operations, Logistics, and Customer Support, ensuring that each department is functioning effectively.",
-      "purpose": "To ensure effective departmental operations.",
+      "description": "The COO, James Reeves, manages three departments: Operations, Logistics, and Customer Support.",
+      "purpose": "To oversee the day-to-day operations of the company.",
       "activities": [
-        "Managing Operations",
-        "Managing Logistics",
-        "Managing Customer Support"
+        "Managing departments"
       ],
-      "possible_outcomes": [
-        "Effective departmental operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The COO plays a critical role in ensuring departmental operations."
+        "The COO is responsible for the overall operations of the company."
       ],
       "related_documents": []
     },
@@ -68,18 +55,14 @@
       "title": "Operations Director Supervises Teams",
       "actor": null,
       "summary": "The Operations Director supervises two teams: Process Improvement and Quality Assurance.",
-      "description": "The Operations Director is responsible for supervising two teams: Process Improvement and Quality Assurance, ensuring that processes are improved and quality is maintained.",
-      "purpose": "To improve processes and maintain quality.",
+      "description": "The Operations department is headed by an Operations Director who supervises two teams — Process Improvement and Quality Assurance.",
+      "purpose": "To ensure that the operations of the company are running smoothly.",
       "activities": [
-        "Supervising Process Improvement",
-        "Supervising Quality Assurance"
+        "Supervising teams"
       ],
-      "possible_outcomes": [
-        "Improved processes",
-        "Maintained quality"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Operations Director plays a key role in process improvement and quality assurance."
+        "The Operations Director is responsible for the operations of the company."
       ],
       "related_documents": []
     },
@@ -88,18 +71,14 @@
       "title": "Logistics Manager Oversees Teams",
       "actor": null,
       "summary": "The Logistics Manager oversees the Warehousing team and the Distribution team.",
-      "description": "The Logistics Manager is responsible for overseeing the Warehousing team and the Distribution team, ensuring that logistics operations are carried out effectively.",
-      "purpose": "To ensure effective logistics operations.",
+      "description": "The Logistics department has a Logistics Manager overseeing the Warehousing team and the Distribution team.",
+      "purpose": "To ensure that the logistics of the company are running smoothly.",
       "activities": [
-        "Overseeing Warehousing",
-        "Overseeing Distribution"
+        "Overseeing teams"
       ],
-      "possible_outcomes": [
-        "Effective logistics operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Logistics Manager plays a crucial role in logistics operations."
+        "The Logistics Manager is responsible for the logistics of the company."
       ],
       "related_documents": []
     },
@@ -108,18 +87,14 @@
       "title": "CFO Oversees Departments",
       "actor": "Linda Park",
       "summary": "The CFO oversees Finance and Legal.",
-      "description": "The Chief Financial Officer (CFO), Linda Park, is responsible for overseeing Finance and Legal, ensuring that financial and legal operations are carried out effectively.",
-      "purpose": "To ensure effective financial and legal operations.",
+      "description": "The CFO, Linda Park, oversees Finance and Legal.",
+      "purpose": "To oversee the financial and legal aspects of the company.",
       "activities": [
-        "Overseeing Finance",
-        "Overseeing Legal"
+        "Overseeing departments"
       ],
-      "possible_outcomes": [
-        "Effective financial operations",
-        "Effective legal operations"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The CFO plays a critical role in financial and legal operations."
+        "The CFO is responsible for the financial and legal aspects of the company."
       ],
       "related_documents": []
     },
@@ -128,60 +103,39 @@
       "title": "Finance Department Divisions",
       "actor": null,
       "summary": "Finance is divided into Accounting, Budgeting, and Payroll.",
-      "description": "The Finance department is divided into three divisions: Accounting, Budgeting, and Payroll, ensuring that financial operations are carried out effectively.",
-      "purpose": "To ensure effective financial operations.",
+      "description": "Finance is divided into Accounting, Budgeting, and Payroll.",
+      "purpose": "To ensure that the financial aspects of the company are running smoothly.",
       "activities": [
-        "Accounting",
-        "Budgeting",
-        "Payroll"
+        "Managing finance"
       ],
-      "possible_outcomes": [
-        "Effective financial operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Finance department plays a crucial role in financial operations."
+        "The finance department is responsible for the financial aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S8",
-      "title": "Support Manager Leads Sub-teams",
+      "title": "End of COO Departments",
       "actor": null,
-      "summary": "The Support Manager leads two sub-teams: Tier 1 Support and Tier 2 Escalations.",
-      "description": "The Support Manager is responsible for leading two sub-teams: Tier 1 Support and Tier 2 Escalations, ensuring that customer support is provided effectively.",
-      "purpose": "To provide effective customer support.",
-      "activities": [
-        "Leading Tier 1 Support",
-        "Leading Tier 2 Escalations"
-      ],
-      "possible_outcomes": [
-        "Effective customer support",
-        "Improved customer satisfaction"
-      ],
-      "important_notes": [
-        "The Support Manager plays a key role in customer support."
-      ],
+      "summary": "This is the end of the COO departments.",
+      "description": "This is the end of the COO departments.",
+      "purpose": "To mark the end of the COO departments.",
+      "activities": [],
+      "possible_outcomes": [],
+      "important_notes": [],
       "related_documents": []
     },
     {
       "step_id": "S9",
-      "title": "Departments Under COO Complete Tasks",
+      "title": "End of CFO and COO Departments",
       "actor": null,
-      "summary": "Departments under the COO complete tasks.",
-      "description": "The departments under the COO, including Operations, Logistics, and Customer Support, complete tasks and ensure that operations are carried out effectively.",
-      "purpose": "To ensure effective operations.",
-      "activities": [
-        "Completing tasks",
-        "Ensuring effective operations"
-      ],
-      "possible_outcomes": [
-        "Effective operations",
-        "Improved efficiency"
-      ],
-      "important_notes": [
-        "The departments under the COO play a crucial role in operations."
-      ],
+      "summary": "This is the end of the CFO and COO departments.",
+      "description": "This is the end of the CFO and COO departments.",
+      "purpose": "To mark the end of the CFO and COO departments.",
+      "activities": [],
+      "possible_outcomes": [],
+      "important_notes": [],
       "related_documents": []
     },
     {
@@ -189,19 +143,14 @@
       "title": "CTO Leads Departments",
       "actor": "Raj Anand",
       "summary": "The CTO leads Engineering, Infrastructure, and Data.",
-      "description": "The Chief Technology Officer (CTO), Raj Anand, is responsible for leading Engineering, Infrastructure, and Data, ensuring that technology operations are carried out effectively.",
-      "purpose": "To ensure effective technology operations.",
+      "description": "The CTO, Raj Anand, leads Engineering, Infrastructure, and Data.",
+      "purpose": "To oversee the technology aspects of the company.",
       "activities": [
-        "Leading Engineering",
-        "Leading Infrastructure",
-        "Leading Data"
+        "Leading departments"
       ],
-      "possible_outcomes": [
-        "Effective technology operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The CTO plays a critical role in technology operations."
+        "The CTO is responsible for the technology aspects of the company."
       ],
       "related_documents": []
     },
@@ -210,60 +159,43 @@
       "title": "Engineering Squads",
       "actor": null,
       "summary": "Engineering has three squads: Frontend, Backend, and Mobile.",
-      "description": "The Engineering department has three squads: Frontend, Backend, and Mobile, ensuring that engineering operations are carried out effectively.",
-      "purpose": "To ensure effective engineering operations.",
+      "description": "Engineering has three squads: Frontend, Backend, and Mobile.",
+      "purpose": "To ensure that the engineering aspects of the company are running smoothly.",
       "activities": [
-        "Frontend development",
-        "Backend development",
-        "Mobile development"
+        "Managing squads"
       ],
-      "possible_outcomes": [
-        "Effective engineering operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Engineering department plays a crucial role in engineering operations."
+        "The engineering department is responsible for the engineering aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S12",
-      "title": "General Counsel Manages Teams",
+      "title": "Infrastructure and Data",
       "actor": null,
-      "summary": "The General Counsel manages Compliance and Contracts.",
-      "description": "The General Counsel is responsible for managing Compliance and Contracts, ensuring that legal operations are carried out effectively.",
-      "purpose": "To ensure effective legal operations.",
+      "summary": "Infrastructure covers DevOps and Security, and the Data department includes Data Engineering and Analytics.",
+      "description": "Infrastructure covers DevOps and Security, and the Data department includes Data Engineering and Analytics.",
+      "purpose": "To ensure that the infrastructure and data aspects of the company are running smoothly.",
       "activities": [
-        "Managing Compliance",
-        "Managing Contracts"
+        "Managing infrastructure and data"
       ],
-      "possible_outcomes": [
-        "Effective legal operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The General Counsel plays a key role in legal operations."
+        "The infrastructure and data departments are responsible for the infrastructure and data aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S13",
-      "title": "Infrastructure Covers Teams",
+      "title": "End of CTO Departments",
       "actor": null,
-      "summary": "Infrastructure covers DevOps and Security.",
-      "description": "The Infrastructure department covers DevOps and Security, ensuring that infrastructure operations are carried out effectively.",
-      "purpose": "To ensure effective infrastructure operations.",
-      "activities": [
-        "DevOps",
-        "Security"
-      ],
-      "possible_outcomes": [
-        "Effective infrastructure operations",
-        "Improved efficiency"
-      ],
-      "important_notes": [
-        "The Infrastructure department plays a crucial role in infrastructure operations."
-      ],
+      "summary": "This is the end of the CTO departments.",
+      "description": "This is the end of the CTO departments.",
+      "purpose": "To mark the end of the CTO departments.",
+      "activities": [],
+      "possible_outcomes": [],
+      "important_notes": [],
       "related_documents": []
     },
     {
@@ -271,99 +203,75 @@
       "title": "CMO Responsible for Departments",
       "actor": "Priya Shah",
       "summary": "The CMO is responsible for Brand, Growth, and Product Marketing.",
-      "description": "The Chief Marketing Officer (CMO), Priya Shah, is responsible for Brand, Growth, and Product Marketing, ensuring that marketing operations are carried out effectively.",
-      "purpose": "To ensure effective marketing operations.",
+      "description": "The CMO, Priya Shah, is responsible for Brand, Growth, and Product Marketing.",
+      "purpose": "To oversee the marketing aspects of the company.",
       "activities": [
-        "Leading Brand",
-        "Leading Growth",
-        "Leading Product Marketing"
+        "Overseeing departments"
       ],
-      "possible_outcomes": [
-        "Effective marketing operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The CMO plays a critical role in marketing operations."
+        "The CMO is responsible for the marketing aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S15",
-      "title": "Data Department Includes Teams",
+      "title": "Brand Teams",
       "actor": null,
-      "summary": "The Data department includes Data Engineering and Analytics.",
-      "description": "The Data department includes Data Engineering and Analytics, ensuring that data operations are carried out effectively.",
-      "purpose": "To ensure effective data operations.",
+      "summary": "Brand manages Creative and Communications.",
+      "description": "Brand manages Creative and Communications.",
+      "purpose": "To ensure that the brand aspects of the company are running smoothly.",
       "activities": [
-        "Data Engineering",
-        "Data Analytics"
+        "Managing teams"
       ],
-      "possible_outcomes": [
-        "Effective data operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Data department plays a crucial role in data operations."
+        "The brand department is responsible for the brand aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S16",
-      "title": "Brand Manages Teams",
+      "title": "Growth Teams",
       "actor": null,
-      "summary": "Brand manages Creative and Communications.",
-      "description": "The Brand department manages Creative and Communications, ensuring that brand operations are carried out effectively.",
-      "purpose": "To ensure effective brand operations.",
+      "summary": "Growth oversees Paid Media and SEO.",
+      "description": "Growth oversees Paid Media and SEO.",
+      "purpose": "To ensure that the growth aspects of the company are running smoothly.",
       "activities": [
-        "Managing Creative",
-        "Managing Communications"
+        "Overseeing teams"
       ],
-      "possible_outcomes": [
-        "Effective brand operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Brand department plays a key role in brand operations."
+        "The growth department is responsible for the growth aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S17",
-      "title": "Growth Oversees Teams",
+      "title": "Product Marketing Teams",
       "actor": null,
-      "summary": "Growth oversees Paid Media and SEO.",
-      "description": "The Growth department oversees Paid Media and SEO, ensuring that growth operations are carried out effectively.",
-      "purpose": "To ensure effective growth operations.",
+      "summary": "Product Marketing has two specialists reporting to the Product Marketing Manager.",
+      "description": "Product Marketing has two specialists reporting to the Product Marketing Manager.",
+      "purpose": "To ensure that the product marketing aspects of the company are running smoothly.",
       "activities": [
-        "Paid Media",
-        "SEO"
+        "Managing teams"
       ],
-      "possible_outcomes": [
-        "Effective growth operations",
-        "Improved efficiency"
-      ],
+      "possible_outcomes": [],
       "important_notes": [
-        "The Growth department plays a crucial role in growth operations."
+        "The product marketing department is responsible for the product marketing aspects of the company."
       ],
       "related_documents": []
     },
     {
       "step_id": "S18",
-      "title": "Product Marketing Has Specialists",
+      "title": "End of Organisational Structure",
       "actor": null,
-      "summary": "Product Marketing has two specialists reporting to the Product Marketing Manager.",
-      "description": "The Product Marketing department has two specialists reporting to the Product Marketing Manager, ensuring that product marketing operations are carried out effectively.",
-      "purpose": "To ensure effective product marketing operations.",
-      "activities": [
-        "Product Marketing"
-      ],
-      "possible_outcomes": [
-        "Effective product marketing operations",
-        "Improved efficiency"
-      ],
-      "important_notes": [
-        "The Product Marketing department plays a key role in product marketing operations."
-      ],
+      "summary": "This is the end of the organisational structure.",
+      "description": "This is the end of the organisational structure.",
+      "purpose": "To mark the end of the organisational structure.",
+      "activities": [],
+      "possible_outcomes": [],
+      "important_notes": [],
       "related_documents": []
     }
   ]

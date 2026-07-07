@@ -5,7 +5,8 @@ import logging
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from fastapi import FastAPI, UploadFile, File, status
-from fastapi.responses import PlainTextResponse, JSONResponse
+from fastapi.responses import PlainTextResponse, JSONResponse, HTMLResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 import config
 from config import (
@@ -37,6 +38,33 @@ app = FastAPI(
     description="Production-grade document-to-workflow pipeline converting PDFs, DOCX, and images into Mermaid diagrams.",
     version="1.0.0"
 )
+
+# Enable CORS for frontend communication
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/", tags=["System"])
+async def read_root_index():
+    dist_path = Path("frontend/dist/index.html")
+    if dist_path.exists():
+        return FileResponse(dist_path)
+    return HTMLResponse(
+        content="""
+        <html>
+            <head><title>Setup Required</title></head>
+            <body style="background:#0f172a; color:#f1f5f9; font-family:sans-serif; text-align:center; padding-top:20vh;">
+                <h1>Frontend Not Built</h1>
+                <p>Please run <code>npm run build</code> inside the <code>frontend/</code> directory, then refresh this page.</p>
+            </body>
+        </html>
+        """,
+        status_code=200
+    )
 
 logger = logging.getLogger("pipeline.main")
 
@@ -288,6 +316,19 @@ async def upload_stage7(graph_file: UploadFile = File(...), knowledge_file: Uplo
         if k_path.exists():
             os.remove(k_path)
 
+@app.get("/samples/{filename}", tags=["System"])
+async def get_sample_file(filename: str):
+    """
+    Serves sample files in the root directory.
+    """
+    file_path = Path(filename)
+    if not file_path.exists() or file_path.name not in ["sample.pdf", "sample2.pdf", "sampled.docx", "sampleim.jpg"]:
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content={"error": "FileNotFound", "message": f"Sample file {filename} not found."}
+        )
+    return FileResponse(path=file_path)
+
 @app.get("/outputs/{filename}", tags=["System"])
 async def get_output_file(filename: str):
     """
@@ -364,13 +405,31 @@ async def process_document(file: UploadFile = File(...)):
                     with open(f_path, "w", encoding="utf-8") as f:
                         f.write("")
         
-        # Load final outputs
+        # Load final outputs and inject layout positions for UI rendering
         try:
             with open(graph_json_path, "r", encoding="utf-8") as f:
                 graph_data = json.load(f)
+            try:
+                from pipeline.presentation.layout import compute_layout
+                from schemas import Graph as GraphSchema
+                graph_model = GraphSchema.model_validate(graph_data)
+                positions = compute_layout(graph_model)
+                for node in graph_data.get("nodes", []):
+                    node_id = node.get("id")
+                    pos = positions.get(node_id)
+                    if pos:
+                        node["position"] = {"x": pos.x, "y": pos.y}
+            except Exception as le:
+                logger.warning(f"Failed to inject layout positions into response graph data: {le}")
         except Exception:
             graph_data = {}
             
+        try:
+            with open(knowledge_json_path, "r", encoding="utf-8") as f:
+                knowledge_data = json.load(f)
+        except Exception:
+            knowledge_data = {}
+
         try:
             with open(mermaid_path, "r", encoding="utf-8") as f:
                 mermaid_diagram = f.read()
@@ -393,6 +452,7 @@ async def process_document(file: UploadFile = File(...)):
             "workflow_name": workflow_data.get("workflow_name", "Extracted Workflow"),
             "workflow": workflow_data,
             "graph": graph_data,
+            "knowledge": knowledge_data,
             "mermaid": mermaid_diagram,
             "status": "success",
             "outputs": output_urls
